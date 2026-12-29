@@ -45,7 +45,7 @@ pub async fn open() -> Result<Pool<Postgres>, sqlx::Error> {
         )
         .username(&var("POSTGRES_USER").unwrap_or_default())
         .password(&var("POSTGRES_PASSWORD").unwrap_or_default())
-        .database(&var("POSTGRES_DATABASE").unwrap_or_default());
+        .database(&var("POSTGRES_DB").unwrap_or_default());
     PgPoolOptions::new()
         .max_connections(10) // There is a max of 10 users (Postgres users, not Framehub's users) simultaneously connected
         .connect_with(conn_cfg)
