@@ -1,2 +1,2 @@
-pub mod ws_rs;
-mod models;
+pub mod ws;
+pub mod utils;

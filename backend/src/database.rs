@@ -36,7 +36,7 @@ pub fn init_db() -> Result<(), String> {
 pub async fn open() -> Result<Pool<Postgres>, sqlx::Error> {
     // Securely using Postgres environment variable to obfuscate the credentials of our database
     let conn_cfg = PgConnectOptions::new()
-        .host("localhost")
+        .host(&var("POSTGRES_HOST").unwrap_or(String::from("localhost")))
         .port(
             var("POSTGRES_PORT")
                 .ok()
